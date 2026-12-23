@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    background-color: #121212;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    background-color: blue !important;
+}
+
+
+.movie-detail {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 30px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #aaaaaa;
+    text-decoration: none;
+    margin-bottom: 30px;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
+
+.movie-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+}
+
+.detail-poster {
+    width: 320px;
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px #00000080;
+}
+
+.detail-info {
+    flex: 1;
+}
+
+.detail-info h1 {
+    font-size: 42px;
+    margin: 0 0 15px;
+}
+
+.detail-meta {
+    color: #aaaaaa;
+    font-size: 16px;
+}
+
+.movie-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.movie-genres span {
+    background-color: #2a2a2a;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.detail-rating {
+    color: #ffc107;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.detail-info h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.movie-overview {
+    color: #cccccc;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Adaptation sur mobile */
+
+@media (max-width: 768px) {
+    .movie-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .detail-poster {
+        width: 250px;
+    }
+
+    .detail-info h1 {
+        font-size: 30px;
+    }
+
+    .movie-detail {
+        padding: 20px;
+        margin: 20px auto;
+    }
+}

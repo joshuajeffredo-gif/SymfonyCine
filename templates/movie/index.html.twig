@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue des films{% endblock %}  
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/movie.css') }}">
+{% endblock %}
+
+
+{% block body %}
+
+<div class="movie-container">
+    <h1>Découvrir les films</h1>
+
+    <div class="movie-grid">
+        {% for movie in movies %}
+            <div class="movie-card">
+
+                <img class="movie-poster"
+                     src="{{ urlImageMoviePrefix ~ movie.poster_path }}"
+                     alt="{{ movie.title }}">
+
+                <div class="movie-info">
+                    <h2>{{ movie.title }}</h2>
+
+                    <p class="movie-date">
+                        {{ movie.release_date | date('d/m/Y') }}
+                    </p>
+
+                    <span class="movie-rating">
+                        ★ {{ movie.vote_average | number_format(1) }}/10
+                    </span>
+                </div>
+
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/movie-show.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="movie-detail">
+
+    <a class="back-link" href="{{ path('app_movie_index') }}">
+        ← Retour aux films
+    </a>
+
+    <div class="movie-content">
+
+        <img class="detail-poster"
+             src="{{ urlImageMoviePrefix ~ movie.poster_path }}"
+             alt="{{ movie.title }}">
+
+        <div class="detail-info">
+
+            <h1>{{ movie.title }}</h1>
+
+            <p class="detail-meta">
+                {{ movie.release_date | date('Y') }}
+                • {{ movie.runtime }} min
+            </p>
+
+            <div class="movie-genres">
+                {% for genre in movie.genres %}
+                    <span>{{ genre.name }}</span>
+                {% endfor %}
+            </div>
+
+            <p class="detail-rating">
+                ★ {{ movie.vote_average | number_format(1) }}/10
+            </p>
+
+            <h2>Synopsis</h2>
+
+            <p class="movie-overview">
+                {{ movie.overview | default('Synopsis indisponible') }}
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
