@@ -39,7 +39,7 @@ final class MovieController extends AbstractController
             'movie' => $movie,
             'urlImageMoviePrefix' => $urlImageMoviePrefix,
         ]);
-        
+
     }
 
     // 3. Rechercher un film sur TMDB
